@@ -1,0 +1,43 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios_EXPORT
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Unsigniertes iOS-Archiv bauen
+        run: |
+          xcodebuild archive \
+            -project index.xcodeproj \
+            -scheme index \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/index.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: .ipa aus Archiv verpacken
+        run: |
+          mkdir -p build/Payload
+          cp -r build/index.xcarchive/Products/Applications/*.app build/Payload/
+          cd build
+          zip -r index-unsigned.ipa Payload
+
+      - name: Fertige .ipa hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-ipa
+          path: ios_EXPORT/build/index-unsigned.ipa
+
