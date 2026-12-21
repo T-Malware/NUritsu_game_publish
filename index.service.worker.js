@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797806230|4734797155';
+const CACHE_VERSION = '1797863737|2599635781';
 /** @type {string} */
 const CACHE_PREFIX = 'Bio Knight-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
